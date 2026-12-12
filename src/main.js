@@ -206,26 +206,27 @@ function idlePreview() {
   if (running) return;
   const t = performance.now() * 0.001;
   const portrait = window.innerHeight > window.innerWidth * 1.15;
-  const scale = portrait ? 2.05 : 2.45;
-  const camZ = portrait ? 2.55 : 2.15;
-  const planeY = portrait ? 0.55 : 0.58;
+  const scale = portrait ? 1.75 : 2.15;
+  const camZ = portrait ? 2.9 : 2.45;
+  const planeY = portrait ? 0.48 : 0.5;
 
   plane.scale.setScalar(scale);
   plane.position.set(
-    Math.sin(t * 0.35) * 0.08,
-    planeY + Math.sin(t * 1.05) * 0.035,
+    Math.sin(t * 0.28) * 0.05,
+    planeY + Math.sin(t * 0.9) * 0.025,
     0.0,
   );
+  // Limited yaw so wheels/wing stay readable and in-frame
   plane.rotation.set(
-    0.28 + Math.sin(t * 0.65) * 0.04,
-    0.7 + t * 0.28,
-    Math.sin(t * 0.85) * 0.1,
+    0.22 + Math.sin(t * 0.55) * 0.03,
+    0.55 + Math.sin(t * 0.22) * 0.55,
+    Math.sin(t * 0.7) * 0.08,
   );
-  camera.position.set(0.08, 0.22, camZ);
-  camera.lookAt(0, portrait ? 0.05 : 0.0, 0);
+  camera.position.set(0.05, 0.18, camZ);
+  camera.lookAt(0, 0.02, 0);
   renderer.setClearColor(0x0b1220, 1);
   ground.visible = true;
-  ground.position.y = -0.95;
+  ground.position.y = -1.05;
   renderer.render(scene, camera);
   requestAnimationFrame(idlePreview);
 }
