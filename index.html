@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>Plane AR — Meccano</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <video id="camera-feed" playsinline muted autoplay></video>
+      <canvas id="ar-canvas"></canvas>
+
+      <div id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-top">
+          <span id="mode-badge">AR</span>
+          <span id="speed-readout">0 m/s</span>
+        </div>
+        <div class="crosshair" aria-hidden="true"></div>
+        <div class="hud-hint" id="hud-hint">
+          Táhni prstem — nos míří do středu obrazovky
+        </div>
+        <button type="button" id="btn-anchor" class="chip">Přidat povrch</button>
+      </div>
+
+      <div id="splash" class="splash">
+        <div class="splash-card">
+          <p class="brand">Plane AR</p>
+          <h1>Meccano ve vzduchu</h1>
+          <p class="lede">
+            Prolétej kovovým stavitelným letadélkem reálným prostorem. Táhni
+            prstem a nos se otáčí ke středu obrazovky. Mapujeme okolí kvůli
+            kolizím.
+          </p>
+          <ul class="tips">
+            <li>Nejlépe v Safari na iPhonu, venku i uvnitř</li>
+            <li>Povol kameru a pohyb (orientaci) zařízení</li>
+            <li>Klepni „Přidat povrch“ na zeď / zem pro přesnější kolize</li>
+          </ul>
+          <button type="button" id="btn-start" class="cta">Spustit let</button>
+          <button type="button" id="btn-demo" class="ghost">
+            Demo bez kamery
+          </button>
+          <p id="compat-note" class="compat"></p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
