@@ -1,0 +1,29 @@
+:root { color-scheme: dark; --ink: #e9e6df; --dim: #aaa7a0; --warm: #ffc98a; --glass: rgb(14 14 18 / .72); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #020203; color: var(--ink); font: 15px/1.45 "Avenir Next", "Segoe UI", Roboto, system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+canvas:active { cursor: grabbing; }
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#labels button { position: absolute; left: 0; top: 0; padding: 4px 6px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; white-space: nowrap; text-shadow: 0 0 4px #000, 0 0 10px #000; pointer-events: auto; cursor: pointer; will-change: transform; }
+#labels button::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; border: 1px solid currentColor; border-radius: 50%; vertical-align: 2px; }
+#labels .lifted::before { display: none; }
+#labels button:hover { color: var(--warm); }
+#labels .sun { color: var(--warm); }
+#places { position: fixed; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
+#places button { flex: none; min-height: 44px; padding: 0 11px; border: 0; border-radius: 8px; background: var(--glass); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+#places button:hover { background: rgb(60 54 48 / .85); }
+:focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
+canvas:focus-visible { outline: none; }
+#scale { position: fixed; left: 20px; top: 18px; font-size: 13px; text-shadow: 0 0 6px #000; pointer-events: none; }
+#scale i { display: block; height: 6px; border: 1px solid var(--ink); border-top: 0; margin-bottom: 4px; }
+#panel { position: fixed; right: 16px; top: 12px; width: min(280px, calc(100vw - 180px)); border-radius: 8px; background: var(--glass); }
+#panel:not([open]) { width: auto; }
+#panel summary { min-height: 44px; padding: 11px 14px; cursor: pointer; }
+#panel > :not(summary) { margin: 0 14px 10px; }
+#panel label { display: flex; justify-content: space-between; }
+#panel .check { justify-content: start; gap: 8px; min-height: 32px; align-items: center; }
+#panel input[type=range] { display: block; width: calc(100% - 28px); height: 28px; accent-color: var(--warm); }
+#panel input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--warm); }
+#panel p { color: var(--dim); font-size: 13px; }
+#message { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; background: #020203; white-space: pre-line; }
+#message[hidden] { display: none; }
